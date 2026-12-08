@@ -114,9 +114,9 @@
       <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">What Grove does</h2>
       <img src="images/grove-logo-dark.png" alt="Grove Property Group" class="mt-8 h-10 w-auto">
       <dl class="mt-8 grid grid-cols-3 gap-px bg-stone-300 border border-stone-300 max-w-[36rem]">
-        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Career transactions</dt><dd class="font-display text-3xl mt-2 num text-navy-900">$900M+</dd><dd class="text-sm text-stone-700 mt-1">in real estate brokered</dd></div>
-        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Grove</dt><dd class="font-display text-3xl mt-2 num text-navy-900">100+</dd><dd class="text-sm text-stone-700 mt-1">sales</dd></div>
-        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Grove</dt><dd class="font-display text-3xl mt-2 num text-navy-900">700+</dd><dd class="text-sm text-stone-700 mt-1">rentals</dd></div>
+        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Career transactions</dt><dd class="font-display text-3xl mt-2 num text-navy-900" data-count="900" data-prefix="$" data-suffix="M+">$900M+</dd><dd class="text-sm text-stone-700 mt-1">in real estate brokered</dd></div>
+        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Grove</dt><dd class="font-display text-3xl mt-2 num text-navy-900" data-count="100" data-suffix="+">100+</dd><dd class="text-sm text-stone-700 mt-1">sales</dd></div>
+        <div class="bg-stone-50 p-6"><dt class="eyebrow text-stone-500 text-[0.6rem]">Grove</dt><dd class="font-display text-3xl mt-2 num text-navy-900" data-count="700" data-suffix="+">700+</dd><dd class="text-sm text-stone-700 mt-1">rentals</dd></div>
       </dl>
     </div>
     <dl class="lg:col-span-8 border-t border-stone-300">
@@ -255,5 +255,21 @@
 })();
 </script>
 
+<script>
+/* Count-up numbers: any element with data-count animates from 0 when scrolled into view. */
+(function(){
+  var els=document.querySelectorAll('[data-count]'); if(!els.length) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el){
+    var end=+el.getAttribute('data-count'),pre=el.getAttribute('data-prefix')||'',suf=el.getAttribute('data-suffix')||'',dur=1600,t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(end*e).toLocaleString()+suf; if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if(reduce||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ run(x.target); io.unobserve(x.target);} }); },{threshold:0.6});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
