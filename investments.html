@@ -239,7 +239,8 @@
         <li class="flex gap-4"><span class="eyebrow text-green-300 pt-0.5">Step 3</span><span class="text-stone-300">Fitting projects come to you first, with full numbers</span></li>
       </ol>
     </div>
-    <form id="dealForm" class="lg:col-span-7 border border-white/10 bg-navy-900/80 p-6 md:p-10" novalidate data-endpoint="https://formsubmit.co/ajax/john@citicoreprops.com">
+    <form id="dealForm" name="investments" method="POST" data-netlify="true" netlify-honeypot="_honey" class="lg:col-span-7 border border-white/10 bg-navy-900/80 p-6 md:p-10" novalidate data-endpoint="/">
+      <input type="hidden" name="form-name" value="investments">
       <input type="hidden" name="_subject" value="New investor inquiry (Investments page) &#8212; citicoreprops.com">
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -347,8 +348,8 @@
     if (!endpoint) { msg.className = 'mt-6 text-sm text-stone-300'; msg.textContent = 'Preview mode: the form is not connected yet, so nothing was sent.'; return; }
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     var payload = {}; new FormData(form).forEach(function (v, k) { payload[k] = v; });
-    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw 0; }); })
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(payload).toString() })
+      .then(function (r) { if (!r.ok) throw 0; })
       .then(function () { form.reset(); msg.className = 'mt-6 text-sm text-green-300'; msg.textContent = 'Received. Our acquisitions team will be in touch shortly.'; })
       .catch(function () { msg.className = 'mt-6 text-sm text-brass-300'; msg.textContent = 'That did not go through. Email john@citicoreprops.com or call (781) 670-5993.'; })
       .then(function () { btn.disabled = false; });
